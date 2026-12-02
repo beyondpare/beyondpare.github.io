@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond Pare — Learn • Connect • Create • Earn | Kalender Beasiswa</title>
+  <meta name="description" content="Komunitas pembelajar bahasa Inggris di Pare terintegrasi dengan Kalender Beasiswa interaktif, panduan IELTS, speaking club, dan ekosistem karya." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pare: {
+              indigo: '#2E2A5E',
+              indigoDark: '#211E47',
+              cream: '#FAF7F2',
+              creamDark: '#F2ECE1',
+              mustard: '#F4B942',
+              coral: '#E76F51',
+              sage: '#4D9078',
+              sky: '#3B82F6',
+              ink: '#1E1B3A'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -5px rgba(46, 42, 94, 0.08)',
+            card: '0 4px 20px -2px rgba(46, 42, 94, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E1B3A;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .badge-pulse {
+      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pare-mustard selection:text-pare-indigo">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-pare-cream/90 backdrop-blur-md border-b border-pare-indigo/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl bg-pare-indigo text-pare-mustard flex items-center justify-center font-display font-extrabold text-xl shadow-sm group-hover:scale-105 transition-transform">
+            BP
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg sm:text-xl text-pare-indigo tracking-tight">Beyond Pare</span>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pare-mustard/25 text-pare-indigo">
+                Learn • Connect • Create • Earn
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden md:block">Kampung Inggris Pare Community & Scholarship Hub</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+          <a href="#ekosistem" class="hover:text-pare-indigo transition-colors">Ekosistem</a>
+          <a href="#kalender-beasiswa" class="hover:text-pare-indigo transition-colors flex items-center gap-1.5">
+            <span>Kalender Beasiswa</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-pare-coral text-white rounded-full">2026/27</span>
+          </a>
+          <a href="#produk-jasa" class="hover:text-pare-indigo transition-colors">Produk & Jasa</a>
+          <a href="#roadmap" class="hover:text-pare-indigo transition-colors">30-Day Plan</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#kalender-beasiswa" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pare-indigo hover:bg-pare-indigoDark text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+            <svg class="w-4 h-4 text-pare-mustard" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Cek Kalender Beasiswa</span>
+          </a>
+          <!-- Mobile Menu Toggle -->
+          <button id="mobileMenuBtn" aria-label="Buka menu navigasi" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white text-pare-indigo hover:bg-slate-50">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200/70 space-y-2">
+        <a href="#ekosistem" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white hover:text-pare-indigo">Ekosistem Beyond Pare</a>
+        <a href="#kalender-beasiswa" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white hover:text-pare-indigo">Kalender Beasiswa 2026/2027</a>
+        <a href="#produk-jasa" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white hover:text-pare-indigo">Produk & Jasa Monetisasi</a>
+        <a href="#roadmap" class="block px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white hover:text-pare-indigo">30-Day Action Plan</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <!-- Decorative Blobs -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-pare-mustard/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-40 -left-24 w-72 h-72 rounded-full bg-pare-sage/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center max-w-4xl mx-auto">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white border border-pare-indigo/10 shadow-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-pare-sage"></span>
+          <span class="text-xs sm:text-sm font-semibold text-pare-indigo">A growing community of English learners in Pare, for a bigger future!</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-pare-indigo tracking-tight leading-tight">
+          Beyond Pare:<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-pare-coral via-pare-indigo to-pare-sage">
+            Learn • Connect • Create • Earn
+          </span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <em>Turn our learning journey in Pare into real opportunities — together!</em> Wadah kolaborasi pelajar Kampung Inggris Pare dengan <strong>Kalender Beasiswa</strong> terintegrasi, komunitas <em>speaking</em>, panduan IELTS, dan peluang monetisasi karya.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <a href="#kalender-beasiswa" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-pare-coral hover:bg-[#d65f42] text-white font-semibold text-sm sm:text-base shadow-soft transition-all">
+            <span>Jelajahi Kalender Beasiswa</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#produk-jasa" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-pare-creamDark text-pare-indigo border border-pare-indigo/15 font-semibold text-sm sm:text-base shadow-card transition-all">
+            <span>Lihat Produk & Jasa Komunitas</span>
+          </a>
+        </div>
+
+        <!-- 4 Value Badges (Our Value from Infographic) -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+          <div class="flex items-center gap-2.5 bg-white/90 px-4 py-3 rounded-2xl border border-slate-200/70 shadow-sm">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-pare-sage/15 text-pare-sage flex items-center justify-center text-xs font-bold">✓</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-700">Authentic & relatable student perspective</span>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/90 px-4 py-3 rounded-2xl border border-slate-200/70 shadow-sm">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-pare-sage/15 text-pare-sage flex items-center justify-center text-xs font-bold">✓</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-700">Useful, practical English learning</span>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/90 px-4 py-3 rounded-2xl border border-slate-200/70 shadow-sm">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-pare-sage/15 text-pare-sage flex items-center justify-center text-xs font-bold">✓</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-700">Supportive & goal-oriented community</span>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/90 px-4 py-3 rounded-2xl border border-slate-200/70 shadow-sm">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-pare-sage/15 text-pare-sage flex items-center justify-center text-xs font-bold">✓</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-700">Real business & scholarship opportunities</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Ecosystem Flow Cards -->
+      <div id="ekosistem" class="mt-16 scroll-mt-24">
+        <div class="text-center mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pare-indigo text-white text-xs font-bold uppercase tracking-wider">Our Business & Learning Ecosystem</span>
+          <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-pare-indigo">Dari Belajar di Pare Menuju Peluang Global</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Step 1: Media -->
+          <div class="relative bg-white rounded-3xl p-6 sm:p-7 border-2 border-pare-mustard/60 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-pare-mustard/25 text-pare-indigo font-display font-bold text-xs">1. MEDIA</span>
+              <span class="text-xs font-semibold text-pare-coral">TikTok • IG • YouTube</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-pare-indigo">Share. Inspire.</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Konten keseharian pelajar di Pare, tips praktis <em>speaking & IELTS</em>, cerita perjuangan beasiswa, dan rekomendasi tempat belajar.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Output: Audiens & Traffic</span>
+              <span class="font-semibold text-pare-indigo">Tahap 1 →</span>
+            </div>
+          </div>
+
+          <!-- Step 2: Community -->
+          <div class="relative bg-white rounded-3xl p-6 sm:p-7 border-2 border-pare-sky/50 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-pare-sky/15 text-pare-sky font-display font-bold text-xs">2. COMMUNITY</span>
+              <span class="text-xs font-semibold text-pare-sky">WhatsApp • Discord</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-pare-indigo">Learn Together.</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              <em>English speaking club</em> rutin, grup pemburu beasiswa (<em>scholarship study group</em>), <em>peer-review</em> esai, dan jejaring alumni Pare.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Output: Retensi & Kolaborasi</span>
+              <span class="font-semibold text-pare-indigo">Tahap 2 →</span>
+            </div>
+          </div>
+
+          <!-- Step 3: Revenue -->
+          <div class="relative bg-white rounded-3xl p-6 sm:p-7 border-2 border-pare-sage/60 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-pare-sage/15 text-pare-sage font-display font-bold text-xs">3. REVENUE</span>
+              <span class="text-xs font-semibold text-pare-sage">Products • Services</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-pare-indigo">Grow Together.</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Produk digital panduan Pare & IELTS, <em>English buddy 1-on-1</em>, <em>survival kit</em>, serta agensi konten digital untuk bisnis lokal.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Output: Ekosistem Mandiri</span>
+              <span class="font-semibold text-pare-sage">Sustainable ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE KALENDER BEASISWA ==================== -->
+  <section id="kalender-beasiswa" class="py-16 sm:py-20 bg-white border-y border-pare-indigo/10 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pare-coral/15 text-pare-coral text-xs font-bold uppercase tracking-wider mb-3">
+            <span>🎓 Integrasi Kalender Beasiswa</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-pare-indigo">
+            Kalender Beasiswa & Target IELTS 2026–2027
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+            Sinkronkan jadwal belajarmu di Kampung Inggris Pare dengan <em>deadline</em> beasiswa dalam dan luar negeri. Klik beasiswa untuk melihat syarat IELTS dan <em>checklist</em> persiapan.
+          </p>
+        </div>
+
+        <!-- Admin / GitHub Data Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="openAddModalBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pare-sage hover:bg-[#3f7a65] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>+ Tambah Beasiswa</span>
+          </button>
+          <button id="openExportModalBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pare-cream hover:bg-pare-creamDark text-pare-indigo border border-pare-indigo/15 text-xs sm:text-sm font-semibold transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Ekspor JSON (GitHub)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Stats Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="bg-pare-cream rounded-2xl p-4 border border-pare-indigo/10">
+          <p class="text-xs font-medium text-slate-500">Total Program</p>
+          <p id="statTotal" class="font-display font-extrabold text-2xl text-pare-indigo mt-1">0</p>
+        </div>
+        <div class="bg-emerald-50/80 rounded-2xl p-4 border border-emerald-200/80">
+          <p class="text-xs font-medium text-emerald-700">Sedang Buka (Open)</p>
+          <p id="statOpen" class="font-display font-extrabold text-2xl text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200/80">
+          <p class="text-xs font-medium text-amber-700">Segera Buka (Upcoming)</p>
+          <p id="statUpcoming" class="font-display font-extrabold text-2xl text-amber-700 mt-1">0</p>
+        </div>
+        <div class="bg-indigo-50/80 rounded-2xl p-4 border border-indigo-200/80">
+          <p class="text-xs font-medium text-pare-indigo">Deadline Terdekat</p>
+          <p id="statNextDeadline" class="font-display font-bold text-sm sm:text-base text-pare-indigo mt-1.5 truncate">-</p>
+        </div>
+      </div>
+
+      <!-- Filter & View Toggle Panel -->
+      <div class="bg-pare-cream rounded-3xl p-4 sm:p-6 border border-pare-indigo/10 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4">
+          <!-- Search Input -->
+          <div class="lg:col-span-4 relative">
+            <label for="searchScholarship" class="sr-only">Cari Beasiswa</label>
+            <input
+              id="searchScholarship"
+              type="text"
+              placeholder="Cari nama beasiswa, negara, atau IELTS..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-pare-indigo/30 focus:border-pare-indigo"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <!-- Filter Region -->
+          <div class="lg:col-span-2">
+            <label for="filterRegion" class="sr-only">Filter Wilayah</label>
+            <select id="filterRegion" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-pare-indigo/30">
+              <option value="ALL">Semua Negara/Wilayah</option>
+              <option value="Indonesia">Indonesia (LPDP)</option>
+              <option value="UK">United Kingdom (UK)</option>
+              <option value="Australia">Australia</option>
+              <option value="New Zealand">New Zealand</option>
+              <option value="USA">Amerika Serikat (USA)</option>
+              <option value="Jepang">Jepang</option>
+              <option value="Eropa">Eropa (Jerman/Prancis/EU)</option>
+            </select>
+          </div>
+
+          <!-- Filter Degree -->
+          <div class="lg:col-span-2">
+            <label for="filterDegree" class="sr-only">Filter Jenjang</label>
+            <select id="filterDegree" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-pare-indigo/30">
+              <option value="ALL">Semua Jenjang</option>
+              <option value="S1">S1 (Undergraduate)</option>
+              <option value="S2">S2 (Master)</option>
+              <option value="S3">S3 (PhD / Doctoral)</option>
+              <option value="Exchange">Short Course / Exchange</option>
+            </select>
+          </div>
+
+          <!-- Filter Status -->
+          <div class="lg:col-span-2">
+            <label for="filterStatus" class="sr-only">Filter Status</label>
+            <select id="filterStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-pare-indigo/30">
+              <option value="ALL">Semua Status</option>
+              <option value="Open">Buka (Open)</option>
+              <option value="Upcoming">Segera Buka (Upcoming)</option>
+              <option value="Closed">Tutup (Closed)</option>
+            </select>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="lg:col-span-2 flex items-center">
+            <button id="resetFilterBtn" class="w-full px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 transition-colors">
+              Reset Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <div class="mt-4 pt-4 border-t border-pare-indigo/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="inline-flex p-1 rounded-xl bg-white border border-slate-200 w-full sm:w-auto">
+            <button id="viewCardsBtn" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-pare-indigo text-white transition-all">
+              📋 Tampilan Kartu & Timeline
+            </button>
+            <button id="viewCalendarBtn" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-pare-indigo transition-all">
+              📅 Tampilan Kalender Bulanan
+            </button>
+          </div>
+
+          <p id="resultCountText" class="text-xs sm:text-sm text-slate-600 font-medium">
+            Menampilkan 0 program beasiswa
+          </p>
+        </div>
+      </div>
+
+      <!-- VIEW 1: SCHOLARSHIP CARDS & TIMELINE -->
+      <div id="cardsViewContainer">
+        <div id="scholarshipGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+        <div id="emptyState" class="hidden text-center py-14 bg-pare-cream rounded-3xl border border-dashed border-slate-300">
+          <p class="text-3xl mb-2">🔍</p>
+          <h3 class="font-display font-bold text-lg text-pare-indigo">Tidak ada beasiswa yang cocok</h3>
+          <p class="text-sm text-slate-500 mt-1">Coba ubah kata kunci pencarian atau reset filter wilayah/jenjang.</p>
+        </div>
+      </div>
+
+      <!-- VIEW 2: MONTHLY CALENDAR GRID -->
+      <div id="calendarViewContainer" class="hidden">
+        <div class="bg-pare-cream rounded-3xl p-4 sm:p-6 border border-pare-indigo/10">
+          <!-- Calendar Header Controls -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3">
+              <button id="prevMonthBtn" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-pare-indigo" aria-label="Bulan sebelumnya">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <h3 id="calendarMonthTitle" class="font-display font-extrabold text-lg sm:text-xl text-pare-indigo min-w-[190px] text-center">
+                Desember 2026
+              </h3>
+              <button id="nextMonthBtn" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-pare-indigo" aria-label="Bulan berikutnya">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Buka (Open)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400"></span> Segera Buka</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-400"></span> Tutup</span>
+            </div>
+          </div>
+
+          <!-- Days of Week Header -->
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-2 text-center text-xs font-bold text-slate-500 mb-2">
+            <div class="py-2">Min</div>
+            <div class="py-2">Sen</div>
+            <div class="py-2">Sel</div>
+            <div class="py-2">Rab</div>
+            <div class="py-2">Kam</div>
+            <div class="py-2">Jum</div>
+            <div class="py-2">Sab</div>
+          </div>
+
+          <!-- Calendar Days Grid -->
+          <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Selected Date Detail Box -->
+          <div id="selectedDateBox" class="mt-6 bg-white rounded-2xl p-4 sm:p-5 border border-pare-indigo/10">
+            <h4 id="selectedDateTitle" class="font-display font-bold text-sm sm:text-base text-pare-indigo">
+              Jadwal Beasiswa pada Bulan Ini
+            </h4>
+            <div id="selectedDateList" class="mt-3 space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRODUK & JASA MONETISASI (6 PILLARS) ==================== -->
+  <section id="produk-jasa" class="py-16 sm:py-24 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-pare-mustard/30 text-pare-indigo text-xs font-bold uppercase tracking-wider">
+          Business Ideas & Monetization
+        </span>
+        <h2 class="mt-3 font-display font-extrabold text-2xl sm:text-4xl text-pare-indigo">
+          Produk & Jasa Ekosistem Beyond Pare
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600">
+          Solusi praktis untuk kebutuhan belajar bahasa Inggris, persiapan beasiswa, perlengkapan tinggal di Pare, hingga jasa kreasi konten untuk pelaku usaha lokal.
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-white border border-pare-indigo/10 shadow-sm">
+          <button data-biz-filter="ALL" class="biz-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pare-indigo text-white transition-all">
+            Semua (6)
+          </button>
+          <button data-biz-filter="product" class="biz-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-pare-indigo transition-all">
+            Produk Digital & Fisik
+          </button>
+          <button data-biz-filter="learning" class="biz-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-pare-indigo transition-all">
+            Jasa Belajar & Komunitas
+          </button>
+          <button data-biz-filter="agency" class="biz-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-pare-indigo transition-all">
+            Jasa Konten & Agensi
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Business Pillar Cards Grid -->
+      <div id="businessGrid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 30-DAY ACTION PLAN & GITHUB GUIDE ==================== -->
+  <section id="roadmap" class="py-16 sm:py-20 bg-pare-indigo text-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-pare-mustard text-pare-indigo text-xs font-extrabold uppercase tracking-wider">
+          30-Day Action Plan
+        </span>
+        <h2 class="mt-3 font-display font-extrabold text-2xl sm:text-4xl">
+          Peta Jalan Eksekusi Komunitas & Monetisasi
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-indigo-100">
+          Langkah terukur dalam 4 minggu untuk membangun tim, memproduksi konten, menumbuhkan komunitas, dan mulai menghasilkan pendapatan.
+        </p>
+      </div>
+
+      <!-- 4-Week Roadmap -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Week 1 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-pare-mustard text-pare-indigo font-display font-extrabold text-xs">WEEK 1</span>
+            <span class="text-xl">👥</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Build the Team</h3>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm text-indigo-100">
+            <li>• Tentukan peran tim: Content, Community, Business, Finance</li>
+            <li>• Kurasi kalender beasiswa & jadwal batch kursus Pare</li>
+            <li>• Siapkan landing page GitHub Pages</li>
+          </ul>
+        </div>
+
+        <!-- Week 2 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-pare-coral text-white font-display font-extrabold text-xs">WEEK 2</span>
+            <span class="text-xl">🎬</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Create Content (20+ Videos)</h3>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm text-indigo-100">
+            <li>• Produksi konten kehidupan pelajar di Pare</li>
+            <li>• Tips praktis speaking, IELTS & info deadline beasiswa</li>
+            <li>• Fun English challenges bersama tutor & member</li>
+          </ul>
+        </div>
+
+        <!-- Week 3 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-pare-sage text-white font-display font-extrabold text-xs">WEEK 3</span>
+            <span class="text-xl">💬</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Grow Community</h3>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm text-indigo-100">
+            <li>• Buka WhatsApp Community & Discord server</li>
+            <li>• Jalankan sesi perdana English Speaking Club</li>
+            <li>• Sesi bedah esai & persiapan beasiswa mingguan</li>
+          </ul>
+        </div>
+
+        <!-- Week 4 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-pare-sky text-white font-display font-extrabold text-xs">WEEK 4</span>
+            <span class="text-xl">🚀</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Start Monetization</h3>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm text-indigo-100">
+            <li>• Rilis Pare Digital Guide & IELTS Planner</li>
+            <li>• Buka pendaftaran English Buddy 1-on-1</li>
+            <li>• Akuisisi klien UMKM lokal untuk paket konten</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GitHub Pages Hosting Guide Card -->
+      <div class="mt-12 bg-pare-indigoDark rounded-3xl p-6 sm:p-8 border border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-pare-mustard uppercase tracking-wider mb-2">
+            <span>⚡ 100% Gratis Hosting di GitHub Pages</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white">Cara Online-kan Website Ini di Repositori GitHub Kamu</h3>
+          <p class="mt-2 text-xs sm:text-sm text-indigo-100 leading-relaxed">
+            Simpan kode halaman ini sebagai <code class="px-1.5 py-0.5 rounded bg-white/10 text-pare-mustard font-mono">index.html</code> di repositori <code class="px-1.5 py-0.5 rounded bg-white/10 text-pare-mustard font-mono">kalender-beasiswa</code> kamu, lalu aktifkan <strong>Settings → Pages → Branch: main / (root)</strong>. Website langsung aktif gratis dengan HTTPS!
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button id="copyHtmlHintBtn" class="px-5 py-3 rounded-2xl bg-pare-mustard hover:bg-[#e5aa35] text-pare-indigo font-bold text-xs sm:text-sm transition-all">
+            Salin Panduan Deploy GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-pare-creamDark border-t border-pare-indigo/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-pare-indigo text-pare-mustard flex items-center justify-center font-display font-extrabold">BP</div>
+            <span class="font-display font-extrabold text-lg text-pare-indigo">Beyond Pare</span>
+          </div>
+          <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <em>Small Steps, Big Dreams.</em> Komunitas pembelajar bahasa Inggris di Kampung Inggris Pare yang menghubungkan proses belajar dengan beasiswa dan peluang berkarya.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-sm text-pare-indigo uppercase tracking-wider">Platform Komunitas</h4>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="#produk-jasa" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-pare-indigo">TikTok @beyondpare</a>
+            <a href="#produk-jasa" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-pare-indigo">Instagram</a>
+            <a href="#produk-jasa" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-pare-indigo">WhatsApp Community</a>
+            <a href="#produk-jasa" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-pare-indigo">Discord Global</a>
+            <a href="#produk-jasa" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-pare-indigo">YouTube</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-sm text-pare-indigo uppercase tracking-wider">Dampak yang Diharapkan</h4>
+          <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-600">
+            <li>🌍 A bigger network & global scholarship opportunities</li>
+            <li>📈 Better English & practical digital skills</li>
+            <li>🌱 A sustainable student-led business from Pare</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-pare-indigo/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Beyond Pare • Let's grow together, beyond Pare!</p>
+        <p>Static Web App • Siap untuk GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: SCHOLARSHIP DETAIL & CHECKLIST ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-pare-indigoDark/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
+      <button id="closeDetailModalBtn" aria-label="Tutup modal detail" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="detailModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADD NEW SCHOLARSHIP ==================== -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-pare-indigoDark/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
+      <button id="closeAddModalBtn" aria-label="Tutup form tambah beasiswa" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="font-display font-extrabold text-xl text-pare-indigo">Tambah Jadwal Beasiswa Baru</h3>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">Data tersimpan di browser (LocalStorage) dan bisa diekspor ke JSON untuk dimasukkan ke repositori GitHub.</p>
+
+      <form id="addScholarshipForm" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Beasiswa *</label>
+          <input type="text" id="inputName" required placeholder="Contoh: LPDP Tahap 1 2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-pare-indigo" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Penyelenggara / Negara *</label>
+            <input type="text" id="inputProvider" required placeholder="Contoh: Kemenkeu RI / Indonesia" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-pare-indigo" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Wilayah *</label>
+            <select id="inputRegion" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+              <option value="Indonesia">Indonesia</option>
+              <option value="UK">UK</option>
+              <option value="Australia">Australia</option>
+              <option value="New Zealand">New Zealand</option>
+              <option value="USA">USA</option>
+              <option value="Jepang">Jepang</option>
+              <option value="Eropa">Eropa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jenjang *</label>
+            <select id="inputDegree" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+              <option value="S2, S3">S2, S3</option>
+              <option value="S1, S2, S3">S1, S2, S3</option>
+              <option value="S1">S1</option>
+              <option value="S2">S2</option>
+              <option value="Exchange">Short Course / Exchange</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Deadline *</label>
+            <input type="date" id="inputDeadline" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Status *</label>
+            <select id="inputStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+              <option value="Open">Buka (Open)</option>
+              <option value="Upcoming">Segera Buka (Upcoming)</option>
+              <option value="Closed">Tutup (Closed)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Syarat Bahasa Inggris / IELTS *</label>
+            <input type="text" id="inputEnglish" required placeholder="Contoh: IELTS min. 6.5 (no band < 6.0)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tautan Resmi</label>
+            <input type="url" id="inputLink" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Cakupan & Catatan Singkat *</label>
+          <textarea id="inputCoverage" rows="2" required placeholder="Fully funded: tuition fee, living allowance, visa, tiket PP..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" id="cancelAddBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-pare-indigo hover:bg-pare-indigoDark text-white text-sm font-semibold">Simpan ke Kalender</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: EXPORT JSON FOR GITHUB REPO ==================== -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-pare-indigoDark/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button id="closeExportModalBtn" aria-label="Tutup modal ekspor" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="font-display font-extrabold text-xl text-pare-indigo">Ekspor Data JSON Kalender Beasiswa</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1">
+        Salin kode JSON di bawah ini untuk disimpan di repositori GitHub (<code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">data/beasiswa.json</code>) atau mengganti variabel <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">DEFAULT_SCHOLARSHIPS</code> di dalam <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">index.html</code>.
+      </p>
+
+      <textarea id="exportJsonTextarea" readonly rows="10" class="mt-4 w-full p-3.5 rounded-2xl bg-slate-900 text-emerald-300 font-mono text-xs focus:outline-none"></textarea>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <button id="resetDefaultDataBtn" class="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold">
+          Reset ke Data Bawaan
+        </button>
+        <button id="copyJsonBtn" class="px-5 py-2.5 rounded-xl bg-pare-indigo hover:bg-pare-indigoDark text-white text-xs sm:text-sm font-semibold">
+          Salin JSON ke Clipboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: ORDER / BOOKING SERVICE ==================== -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-pare-indigoDark/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button id="closeOrderModalBtn" aria-label="Tutup modal pemesanan" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-pare-mustard/25 text-pare-indigo text-xs font-bold">Beyond Pare Order & Booking</span>
+      <h3 id="orderModalTitle" class="mt-2 font-display font-extrabold text-xl text-pare-indigo">Pesan Layanan</h3>
+      <p id="orderModalDesc" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+
+      <form id="orderForm" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+          <input type="text" id="orderName" required placeholder="Nama kamu..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pilihan Paket / Kebutuhan *</label>
+          <select id="orderPackage" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Target Belajar / Catatan Tambahan</label>
+          <textarea id="orderNote" rows="2" placeholder="Contoh: Persiapan IELTS untuk LPDP / butuh jadwal speaking sore..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <div class="bg-pare-cream rounded-2xl p-3.5 border border-pare-indigo/10">
+          <p class="text-[11px] font-bold text-pare-indigo uppercase">Preview Pesan Pendaftaran:</p>
+          <p id="orderPreviewText" class="mt-1 text-xs text-slate-600 whitespace-pre-line"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button type="button" id="copyOrderBtn" class="flex-1 px-4 py-3 rounded-xl bg-pare-indigo hover:bg-pare-indigoDark text-white text-xs sm:text-sm font-semibold">
+            Salin Format Pendaftaran
+          </button>
+          <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-xl bg-pare-sage hover:bg-[#3f7a65] text-white text-xs sm:text-sm font-semibold">
+            Kirim via WhatsApp
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-pare-indigo text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 flex items-center gap-3 text-xs sm:text-sm font-medium">
+    <span class="w-6 h-6 rounded-full bg-pare-sage flex items-center justify-center text-white font-bold flex-shrink-0">✓</span>
+    <span id="toastMessage">Berhasil disalin!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * 1. DATA BEASISWA DEFAULT (2026 - 2027)
+     * Dirancang agar mudah diedit dan disinkronkan dengan repositori GitHub kalender-beasiswa.
+     */
+    const DEFAULT_SCHOLARSHIPS = [
+      {
+        id: 'lpdp-2027-1',
+        name: 'Beasiswa LPDP Tahap 1 (Reguler & PTUD)',
+        provider: 'Kementerian Keuangan RI',
+        region: 'Indonesia',
+        degree: 'S2, S3',
+        deadline: '2027-02-18',
+        status: 'Upcoming',
+        englishReq: 'IELTS min. 6.5 (Luar Negeri) / 6.0 (Dalam Negeri)',
+        coverage: 'Fully Funded: Biaya pendidikan penuh, tunjangan hidup bulanan, tiket pesawat PP, asuransi kesehatan, dan dana buku.',
+        link: 'https://lpdp.kemenkeu.go.id/',
+        pareTip: 'Manfaatkan 2–3 bulan di Pare untuk kelas intensif IELTS Academic + simulasi wawancara substansi berbahasa Inggris.'
+      },
+      {
+        id: 'australia-awards-2027',
+        name: 'Australia Awards Scholarships (AAS)',
+        provider: 'Pemerintah Australia (DFAT)',
+        region: 'Australia',
+        degree: 'S2, S3',
+        deadline: '2027-04-30',
+        status: 'Upcoming',
+        englishReq: 'IELTS min. 6.5 (tidak ada band di bawah 6.0)',
+        coverage: 'Fully Funded: Tuition fees, return air travel, establishment allowance, living expenses, dan Pre-Course English (PCE).',
+        link: 'https://www.australiaawardsindonesia.org/',
+        pareTip: 'Fokuskan latihan IELTS Writing Task 2 dan Speaking agar memenuhi syarat minimal setiap sub-band tanpa terkecuali.'
+      },
+      {
+        id: 'manaaki-nz-2027',
+        name: 'Manaaki New Zealand Scholarships',
+        provider: 'New Zealand Government',
+        region: 'New Zealand',
+        degree: 'S2, S3',
+        deadline: '2027-02-28',
+        status: 'Upcoming',
+        englishReq: 'IELTS Academic min. 6.5 (no band less than 6.0)',
+        coverage: 'Fully Funded: Biaya kuliah penuh, biaya hidup mingguan, asuransi medis, tiket perjalanan, dan tunjangan riset.',
+        link: 'https://www.nzscholarships.govt.nz/',
+        pareTip: 'Siapkan esai kontribusi pembangunan Indonesia dan latih kemampuan komunikasi bahasa Inggris akademik di Speaking Club Pare.'
+      },
+      {
+        id: 'mext-g2g-2027',
+        name: 'MEXT Scholarship (Embassy Track)',
+        provider: 'Pemerintah Jepang (Monbukagakusho)',
+        region: 'Jepang',
+        degree: 'S1, S2, S3',
+        deadline: '2027-05-15',
+        status: 'Upcoming',
+        englishReq: 'IELTS 6.0+ / TOEFL iBT 79+ atau sertifikat JLPT',
+        coverage: 'Fully Funded: Bebas biaya kuliah, tunjangan bulanan ¥143.000–¥145.000, dan tiket pesawat PP Indonesia–Jepang.',
+        link: 'https://www.id.emb-japan.go.jp/',
+        pareTip: 'Banyak program S2/S3 berbahasa Inggris di Jepang menerima skor IELTS/TOEFL resmi sebagai bukti kemahiran bahasa.'
+      },
+      {
+        id: 'daad-epos-2026',
+        name: 'DAAD EPOS Development-Related Postgraduate',
+        provider: 'DAAD Jerman',
+        region: 'Eropa',
+        degree: 'S2, S3',
+        deadline: '2026-12-15',
+        status: 'Open',
+        englishReq: 'IELTS min. 6.0 – 6.5 (sesuai program studi)',
+        coverage: 'Fully Funded: Tunjangan bulanan €934 (S2) / €1.300 (S3), asuransi kesehatan, dan subsidi perjalanan.',
+        link: 'https://www2.daad.de/',
+        pareTip: 'Deadline dekat! Pastikan dokumen motivation letter dalam bahasa Inggris sudah di-proofread bersama mentor di Beyond Pare.'
+      },
+      {
+        id: 'fulbright-2027',
+        name: 'Fulbright Master’s & PhD Degree Program',
+        provider: 'AMINEF (Amerika Serikat)',
+        region: 'USA',
+        degree: 'S2, S3',
+        deadline: '2027-02-15',
+        status: 'Open',
+        englishReq: 'IELTS min. 6.5 / TOEFL ITP min. 550 (S2) atau 575 (S3)',
+        coverage: 'Fully Funded: Biaya kuliah penuh, biaya hidup bulanan, dukungan visa J-1, asuransi kesehatan, dan tiket PP.',
+        link: 'https://www.aminef.or.id/',
+        pareTip: 'Fulbright menerima skor TOEFL ITP pada tahap seleksi awal! Kamu bisa ambil tes prediksi & resmi di lembaga mitra Pare.'
+      },
+      {
+        id: 'chevening-2026',
+        name: 'Chevening UK Government Scholarships',
+        provider: 'Pemerintah Inggris (FCDO)',
+        region: 'UK',
+        degree: 'S2',
+        deadline: '2026-11-05',
+        status: 'Closed',
+        englishReq: 'Memenuhi syarat bahasa Inggris universitas tujuan di UK',
+        coverage: 'Fully Funded: Biaya kuliah S2 1 tahun di UK, tunjangan hidup bulanan, biaya visa, dan tiket pesawat PP.',
+        link: 'https://www.chevening.org/',
+        pareTip: 'Gunakan masa jeda sebelum pembukaan berikutnya untuk membangun portofolio kepemimpinan dan mengasah esai networking.'
+      },
+      {
+        id: 'gates-cambridge-2026',
+        name: 'Gates Cambridge Scholarship',
+        provider: 'University of Cambridge (UK)',
+        region: 'UK',
+        degree: 'S2, S3',
+        deadline: '2026-12-03',
+        status: 'Open',
+        englishReq: 'IELTS Academic min. 7.5 (minimum 7.0 per komponen)',
+        coverage: 'Fully Funded: Seluruh biaya kuliah Cambridge, tunjangan hidup £21.000/tahun, tiket pesawat, dan dana pengembangan akademik.',
+        link: 'https://www.gatescambridge.org/',
+        pareTip: 'Target IELTS 7.5+ membutuhkan latihan intensif Academic Writing & Speaking tingkat lanjut.'
+      },
+      {
+        id: 'erasmus-mundus-2027',
+        name: 'Erasmus Mundus Joint Masters (EMJM)',
+        provider: 'Uni Eropa (European Commission)',
+        region: 'Eropa',
+        degree: 'S2',
+        deadline: '2027-01-20',
+        status: 'Open',
+        englishReq: 'IELTS min. 6.5 (tergantung konsorsium kampus)',
+        coverage: 'Fully Funded: Kuliah di 2–3 negara Eropa, pembebasan biaya kuliah penuh, dan tunjangan €1.400/bulan.',
+        link: 'https://www.eacea.ec.europa.eu/',
+        pareTip: 'Kamu bisa mendaftar hingga 3 program konsorsium sekaligus. Latih wawancara panel daring berbahasa Inggris di komunitas.'
+      },
+      {
+        id: 'yseali-academic-2027',
+        name: 'YSEALI Academic Fellows Program',
+        provider: 'U.S. Department of State',
+        region: 'USA',
+        degree: 'Exchange',
+        deadline: '2027-01-12',
+        status: 'Open',
+        englishReq: 'Kemampuan komunikasi bahasa Inggris aktif (wawancara)',
+        coverage: 'Fully Funded: Program pertukaran 5 minggu di universitas Amerika Serikat, akomodasi, konsumsi, visa, dan tiket PP.',
+        link: 'https://id.usembassy.gov/',
+        pareTip: 'Sangat cocok untuk mahasiswa S1 usia 18–25 tahun yang aktif berorganisasi dan fasih berdiskusi dalam bahasa Inggris.'
+      }
+    ];
+
+    /**
+     * 2. DATA 6 PILAR BISNIS & MONETISASI BEYOND PARE
+     */
+    const BUSINESS_PILLARS = [
+      {
+        id: 'pare-student-media',
+        number: '1',
+        title: 'Pare Student Media',
+        category: 'agency',
+        categoryLabel: 'Media & Promosi',
+        accent: 'border-pare-mustard',
+        badgeBg: 'bg-pare-mustard/25 text-pare-indigo',
+        icon: '📱',
+        features: ['TikTok, Instagram & YouTube', 'Ads & Sponsorship Lembaga', 'Affiliate Perlengkapan Belajar'],
+        monetization: 'Sponsorship & Paid Promote',
+        desc: 'Kanal media pelajar Pare untuk promosi kursusan, kos/camp, kafe belajar, dan produk edukasi secara autentik.',
+        packages: ['Paket Reels/TikTok Review (Rp 250rb)', 'Paket Bundling IG + TikTok + Story (Rp 500rb)', 'Sponsorship Event / Camp Bulanan']
+      },
+      {
+        id: 'english-buddy-marketplace',
+        number: '2',
+        title: 'English Buddy Marketplace',
+        category: 'learning',
+        categoryLabel: 'Jasa Belajar & Komunitas',
+        accent: 'border-pare-sky',
+        badgeBg: 'bg-pare-sky/15 text-pare-sky',
+        icon: '🗣️',
+        features: ['Weekly Speaking Club', '1-on-1 Speaking & IELTS Mock', 'Community Membership'],
+        monetization: 'Membership & Per Sesi',
+        desc: 'Teman latihan speaking suportif untuk membangun kepercayaan diri sebelum tes IELTS atau wawancara beasiswa.',
+        packages: ['Speaking Club Bulanan (Rp 75rb/bulan)', '1-on-1 IELTS Speaking Simulation (Rp 60rb/sesi)', 'Scholarship Essay & Interview Prep (Rp 150rb)']
+      },
+      {
+        id: 'pare-survival-kit',
+        number: '3',
+        title: 'Pare Survival Kit',
+        category: 'product',
+        categoryLabel: 'Produk Fisik & Merch',
+        accent: 'border-pare-coral',
+        badgeBg: 'bg-pare-coral/15 text-pare-coral',
+        icon: '🎒',
+        features: ['Student Starter Pack Pare', 'Stationery & Vocab Notebook', 'Online Store & Shopee'],
+        monetization: 'Direct Sales & Bundle',
+        desc: 'Paket perlengkapan esensial untuk siswa baru yang baru tiba di Kampung Inggris Pare agar langsung siap belajar.',
+        packages: ['Basic Starter Pack: Totebag + Vocab Book + Peta Pare (Rp 85rb)', 'Complete Bundle + Tumbler & Sticker Pack (Rp 145rb)']
+      },
+      {
+        id: 'pare-digital-guide',
+        number: '4',
+        title: 'Pare Digital Guide',
+        category: 'product',
+        categoryLabel: 'Produk Digital',
+        accent: 'border-pare-indigo',
+        badgeBg: 'bg-pare-indigo/10 text-pare-indigo',
+        icon: '📘',
+        features: ['E-Book & Checklist Hidup di Pare', 'Notion / PDF Study Planner', 'IELTS & Scholarship Cheat Sheet'],
+        monetization: 'Digital Download (Margin Tinggi)',
+        desc: 'Panduan lengkap memilih lembaga kursus, estimasi biaya hidup di Pare, hingga template belajar IELTS 30–60 hari.',
+        packages: ['E-Book Panduan Lengkap Pare + Budget Tracker (Rp 39rb)', 'Ultimate IELTS & Scholarship Study Planner (Rp 59rb)', 'All-in-One Digital Bundle (Rp 79rb)']
+      },
+      {
+        id: 'creator-collective',
+        number: '5',
+        title: 'English Content Creator Collective',
+        category: 'agency',
+        categoryLabel: 'Jasa Kreator Konten',
+        accent: 'border-purple-400',
+        badgeBg: 'bg-purple-100 text-purple-800',
+        icon: '🎬',
+        features: ['Affiliate Education Tools', 'Sponsored Educational Content', 'Paid Video Production'],
+        monetization: 'Paid Production & Komisi',
+        desc: 'Kolaborasi kreator berbahasa Inggris di Pare untuk memproduksi video edukasi, UGC (User Generated Content), dan kampanye brand.',
+        packages: ['1 Video UGC Berbahasa Inggris/Indonesia (Rp 300rb)', 'Paket 4 Video Konten Edukasi Brand (Rp 1.000rb)']
+      },
+      {
+        id: 'local-digital-agency',
+        number: '6',
+        title: 'Local Business Digital Agency',
+        category: 'agency',
+        categoryLabel: 'Agensi Digital Lokal',
+        accent: 'border-pare-sage',
+        badgeBg: 'bg-pare-sage/15 text-pare-sage',
+        icon: '🏪',
+        features: ['Social Media Management', 'Monthly Content Package', 'Local Ads & Google Maps Promo'],
+        monetization: 'Retainer Bulanan UMKM',
+        desc: 'Membantu UMKM, kafe, laundry, dan lembaga kursus di Pare meningkatkan visibilitas online dan menarik pelanggan baru.',
+        packages: ['Paket Starter: 12 Feeds/Reels per Bulan (Rp 750rb)', 'Paket Growth: Full IG & TikTok Management (Rp 1.500rb)']
+      }
+    ];
+
+    /**
+     * 3. STATE MANAGEMENT
+     */
+    const STORAGE_KEY = 'beyond_pare_scholarships_v1';
+    let scholarships = [];
+    let currentView = 'cards'; // 'cards' | 'calendar'
+    let currentBizFilter = 'ALL';
+    let calendarDate = new Date(2026, 11, 1); // Default Desember 2026
+    let selectedCalendarDateStr = null;
+
+    // Load data dari localStorage atau fallback ke DEFAULT_SCHOLARSHIPS
+    function loadScholarships() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            scholarships = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Gagal membaca localStorage, menggunakan data bawaan.', err);
+      }
+      scholarships = [...DEFAULT_SCHOLARSHIPS];
+    }
+
+    function saveScholarships() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(scholarships));
+      } catch (err) {
+        console.warn('Gagal menyimpan ke localStorage.', err);
+      }
+    }
+
+    /**
+     * 4. HELPER FUNCTIONS
+     */
+    function formatTanggalIndo(dateStr) {
+      if (!dateStr) return '-';
+      const months = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const [y, m, d] = dateStr.split('-').map(Number);
+      if (!y || !m || !d) return dateStr;
+      return `${d} ${months[m - 1]} ${y}`;
+    }
+
+    function getCountdownInfo(deadlineStr, status) {
+      if (status === 'Closed') {
+        return { text: 'Pendaftaran Tutup', cls: 'bg-slate-100 text-slate-600' };
+      }
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(deadlineStr + 'T00:00:00');
+      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+
+      if (diffDays < 0) {
+        return { text: 'Lewat Tenggat', cls: 'bg-slate-100 text-slate-600' };
+      }
+      if (diffDays === 0) {
+        return { text: 'Hari Terakhir!', cls: 'bg-rose-100 text-rose-700 badge-pulse' };
+      }
+      if (diffDays <= 14) {
+        return { text: `${diffDays} hari lagi`, cls: 'bg-rose-100 text-rose-700' };
+      }
+      if (diffDays <= 45) {
+        return { text: `${diffDays} hari lagi`, cls: 'bg-amber-100 text-amber-800' };
+      }
+      return { text: `${diffDays} hari lagi`, cls: 'bg-emerald-100 text-emerald-800' };
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'Open') {
+        return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">● Buka (Open)</span>';
+      }
+      if (status === 'Upcoming') {
+        return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">◐ Segera Buka</span>';
+      }
+      return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">○ Tutup</span>';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text, successMessage) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage || 'Berhasil disalin ke clipboard!');
+      } catch (e) {
+        showToast('Gagal menyalin otomatis. Silakan salin manual.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /**
+     * 5. FILTER & RENDER SCHOLARSHIPS
+     */
+    function getFilteredScholarships() {
+      const query = document.getElementById('searchScholarship').value.trim().toLowerCase();
+      const region = document.getElementById('filterRegion').value;
+      const degree = document.getElementById('filterDegree').value;
+      const status = document.getElementById('filterStatus').value;
+
+      return scholarships
+        .filter((item) => {
+          const matchQuery =
+            !query ||
+            item.name.toLowerCase().includes(query) ||
+            item.provider.toLowerCase().includes(query) ||
+            item.region.toLowerCase().includes(query) ||
+            item.englishReq.toLowerCase().includes(query);
+
+          const matchRegion = region === 'ALL' || item.region === region;
+          const matchDegree = degree === 'ALL' || item.degree.includes(degree);
+          const matchStatus = status === 'ALL' || item.status === status;
+
+          return matchQuery && matchRegion && matchDegree && matchStatus;
+        })
+        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+    }
+
+    function updateStats() {
+      const total = scholarships.length;
+      const openCount = scholarships.filter((s) => s.status === 'Open').length;
+      const upcomingCount = scholarships.filter((s) => s.status === 'Upcoming').length;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const nextItem = [...scholarships]
+        .filter((s) => s.status !== 'Closed' && new Date(s.deadline) >= today)
+        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))[0];
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statOpen').textContent = openCount;
+      document.getElementById('statUpcoming').textContent = upcomingCount;
+      document.getElementById('statNextDeadline').textContent = nextItem
+        ? `${nextItem.name.split(' ')[0]} (${formatTanggalIndo(nextItem.deadline)})`
+        : 'Semua terjadwal';
+    }
+
+    function renderScholarshipCards() {
+      const filtered = getFilteredScholarships();
+      const grid = document.getElementById('scholarshipGrid');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('resultCountText').textContent = `Menampilkan ${filtered.length} program beasiswa`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((item) => {
+          const countdown = getCountdownInfo(item.deadline, item.status);
+          return `
+            <article class="bg-pare-cream/70 hover:bg-white rounded-3xl p-6 border border-pare-indigo/10 shadow-card hover:shadow-soft transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  ${getStatusBadge(item.status)}
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${countdown.cls}">
+                    ⏳ ${countdown.text}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs font-bold text-pare-coral uppercase tracking-wide">
+                  <span>📍 ${item.region}</span>
+                  <span>•</span>
+                  <span>🎓 ${item.degree}</span>
+                </div>
+
+                <h3 class="mt-1.5 font-display font-bold text-lg text-pare-indigo leading-snug">
+                  ${item.name}
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">${item.provider}</p>
+
+                <div class="mt-4 p-3 rounded-2xl bg-white border border-slate-200/80 space-y-2 text-xs">
+                  <div class="flex items-start gap-2">
+                    <span class="font-bold text-pare-indigo whitespace-nowrap">🗓️ Deadline:</span>
+                    <span class="font-semibold text-slate-700">${formatTanggalIndo(item.deadline)}</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="font-bold text-pare-indigo whitespace-nowrap">🗣️ Bahasa:</span>
+                    <span class="text-slate-600">${item.englishReq}</span>
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  ${item.coverage}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-pare-indigo/10 flex items-center gap-2">
+                <button
+                  onclick="openScholarshipDetail('${item.id}')"
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-pare-indigo hover:bg-pare-indigoDark text-white text-xs font-semibold transition-colors"
+                >
+                  Detail & Checklist Pare
+                </button>
+                <a
+                  href="${item.link || '#'}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Buka situs resmi beasiswa"
+                  class="px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-pare-indigo text-xs font-bold"
+                >
+                  Web ↗
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * 6. MONTHLY CALENDAR RENDERER
+     */
+    function renderMonthlyCalendar() {
+      const year = calendarDate.getFullYear();
+      const month = calendarDate.getMonth();
+      const monthNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      document.getElementById('calendarMonthTitle').textContent = `${monthNames[month]} ${year}`;
+
+      const firstDayIndex = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById('calendarDaysGrid');
+      const filtered = getFilteredScholarships();
+
+      let cellsHtml = '';
+
+      // Empty leading cells
+      for (let i = 0; i < firstDayIndex; i++) {
+        cellsHtml += `<div class="min-h-[72px] sm:min-h-[92px] rounded-2xl bg-white/40 border border-transparent"></div>`;
+      }
+
+      // Day cells
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(month + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const dateStr = `${year}-${mm}-${dd}`;
+        const dayEvents = filtered.filter((s) => s.deadline === dateStr);
+        const isSelected = selectedCalendarDateStr === dateStr;
+
+        const markersHtml = dayEvents
+          .map((ev) => {
+            const dotColor =
+              ev.status === 'Open' ? 'bg-emerald-500 text-white' :
+              ev.status === 'Upcoming' ? 'bg-amber-400 text-pare-indigo' :
+              'bg-slate-400 text-white';
+            return `<div class="mt-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold truncate ${dotColor}">${ev.name}</div>`;
+          })
+          .join('');
+
+        cellsHtml += `
+          <button
+            type="button"
+            onclick="selectCalendarDate('${dateStr}')"
+            class="min-h-[72px] sm:min-h-[92px] p-1.5 sm:p-2 rounded-2xl text-left flex flex-col justify-between transition-all border ${
+              isSelected
+                ? 'bg-pare-indigo text-white border-pare-indigo shadow-md'
+                : dayEvents.length > 0
+                ? 'bg-white border-pare-coral/50 hover:border-pare-indigo shadow-sm'
+                : 'bg-white/85 border-slate-200/70 hover:bg-white'
+            }"
+          >
+            <span class="text-xs sm:text-sm font-bold ${isSelected ? 'text-pare-mustard' : 'text-pare-indigo'}">${day}</span>
+            <div class="w-full overflow-hidden">${markersHtml}</div>
+          </button>
+        `;
+      }
+
+      grid.innerHTML = cellsHtml;
+      renderSelectedMonthEvents(year, month, filtered);
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedCalendarDateStr = dateStr;
+      renderMonthlyCalendar();
+    }
+
+    function renderSelectedMonthEvents(year, month, filtered) {
+      const mm = String(month + 1).padStart(2, '0');
+      const monthPrefix = `${year}-${mm}`;
+      const listContainer = document.getElementById('selectedDateList');
+      const titleEl = document.getElementById('selectedDateTitle');
+
+      let eventsToShow = [];
+      if (selectedCalendarDateStr && selectedCalendarDateStr.startsWith(monthPrefix)) {
+        eventsToShow = filtered.filter((s) => s.deadline === selectedCalendarDateStr);
+        titleEl.textContent = `Deadline pada ${formatTanggalIndo(selectedCalendarDateStr)}`;
+      } else {
+        eventsToShow = filtered.filter((s) => s.deadline.startsWith(monthPrefix));
+        titleEl.textContent = `Semua Deadline Beasiswa Bulan Ini (${eventsToShow.length})`;
+      }
+
+      if (eventsToShow.length === 0) {
+        listContainer.innerHTML = `<p class="text-xs sm:text-sm text-slate-500">Tidak ada deadline beasiswa tercatat pada tanggal/bulan ini.</p>`;
+        return;
+      }
+
+      listContainer.innerHTML = eventsToShow
+        .map(
+          (ev) => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-pare-cream border border-pare-indigo/10">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-pare-coral">${formatTanggalIndo(ev.deadline)}</span>
+                <span class="text-xs text-slate-400">•</span>
+                <span class="text-xs font-semibold text-slate-600">${ev.region} (${ev.degree})</span>
+              </div>
+              <p class="font-display font-bold text-sm text-pare-indigo mt-0.5">${ev.name}</p>
+            </div>
+            <button onclick="openScholarshipDetail('${ev.id}')" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-pare-indigo text-white text-xs font-semibold hover:bg-pare-indigoDark">
+              Buka Checklist
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function refreshScholarshipUI() {
+      updateStats();
+      renderScholarshipCards();
+      renderMonthlyCalendar();
+    }
+
+    /**
+     * 7. SCHOLARSHIP DETAIL & PAREPREP CHECKLIST MODAL
+     */
+    function openScholarshipDetail(id) {
+      const item = scholarships.find((s) => s.id === id);
+      if (!item) return;
+
+      const countdown = getCountdownInfo(item.deadline, item.status);
+      const modal = document.getElementById('detailModal');
+      const content = document.getElementById('detailModalContent');
+
+      content.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          ${getStatusBadge(item.status)}
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${countdown.cls}">⏳ ${countdown.text}</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-pare-cream text-pare-indigo">📍 ${item.region}</span>
+        </div>
+
+        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-pare-indigo">${item.name}</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">${item.provider} • Jenjang: <strong>${item.degree}</strong></p>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-pare-cream border border-pare-indigo/10">
+            <p class="text-slate-500 font-medium">Batas Akhir Pendaftaran</p>
+            <p class="font-display font-bold text-pare-indigo mt-1">${formatTanggalIndo(item.deadline)}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-pare-cream border border-pare-indigo/10">
+            <p class="text-slate-500 font-medium">Syarat Bahasa Inggris</p>
+            <p class="font-bold text-pare-indigo mt-1">${item.englishReq}</p>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <h4 class="font-display font-bold text-sm text-pare-indigo">Cakupan Beasiswa</h4>
+          <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">${item.coverage}</p>
+        </div>
+
+        <!-- Beyond Pare Action Checklist -->
+        <div class="mt-5 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200/80">
+          <h4 class="font-display font-bold text-sm text-pare-indigo flex items-center gap-2">
+            <span>🎯 Strategi Persiapan di Beyond Pare</span>
+          </h4>
+          <p class="mt-1 text-xs text-slate-700 leading-relaxed">${item.pareTip || 'Ikuti Speaking Club rutin dan siapkan skor IELTS sebelum H-30 deadline.'}</p>
+
+          <div class="mt-3 space-y-2 text-xs text-slate-700">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded text-pare-indigo" />
+              <span>Ambil Placement / Prediction Test IELTS & TOEFL di Pare</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded text-pare-indigo" />
+              <span>Susun draft Motivation Letter / Personal Statement dalam bahasa Inggris</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded text-pare-indigo" />
+              <span>Latihan Mock Interview 1-on-1 bersama English Buddy Beyond Pare</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-end gap-3">
+          <a href="${item.link || '#'}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            Kunjungi Website Resmi ↗
+          </a>
+          <button
+            onclick="closeModal('detailModal'); openOrderModal('english-buddy-marketplace');"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-pare-coral hover:bg-[#d65f42] text-white text-xs sm:text-sm font-semibold"
+          >
+            Booking Prep IELTS / Speaking
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    /**
+     * 8. RENDER 6 BUSINESS PILLARS & ORDER MODAL
+     */
+    function renderBusinessGrid() {
+      const grid = document.getElementById('businessGrid');
+      const items =
+        currentBizFilter === 'ALL'
+          ? BUSINESS_PILLARS
+          : BUSINESS_PILLARS.filter((b) => b.category === currentBizFilter);
+
+      grid.innerHTML = items
+        .map(
+          (item) => `
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 ${item.accent} shadow-card hover:shadow-soft transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${item.badgeBg}">
+                  #${item.number} • ${item.categoryLabel}
+                </span>
+                <span class="text-2xl">${item.icon}</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-xl text-pare-indigo">${item.title}</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
+                ${item.features
+                  .map(
+                    (f) => `
+                  <li class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-pare-sage/15 text-pare-sage flex items-center justify-center text-[11px] font-bold flex-shrink-0">✓</span>
+                    <span>${f}</span>
+                  </li>
+                `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="text-slate-400">Model Monetisasi:</span>
+                <span class="font-bold text-pare-indigo">${item.monetization}</span>
+              </div>
+              <button
+                onclick="openOrderModal('${item.id}')"
+                class="w-full py-3 px-4 rounded-2xl bg-pare-indigo hover:bg-pare-indigoDark text-white text-xs sm:text-sm font-semibold transition-all"
+              >
+                Pesan / Daftar Sekarang
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openOrderModal(pillarId) {
+      const pillar = BUSINESS_PILLARS.find((p) => p.id === pillarId) || BUSINESS_PILLARS[0];
+      document.getElementById('orderModalTitle').textContent = pillar.title;
+      document.getElementById('orderModalDesc').textContent = pillar.desc;
+
+      const pkgSelect = document.getElementById('orderPackage');
+      pkgSelect.innerHTML = pillar.packages.map((p) => `<option value="${p}">${p}</option>`).join('');
+
+      updateOrderPreview();
+      document.getElementById('orderModal').classList.remove('hidden');
+    }
+
+    function updateOrderPreview() {
+      const title = document.getElementById('orderModalTitle').textContent;
+      const name = document.getElementById('orderName').value.trim() || '[Nama Kamu]';
+      const pkg = document.getElementById('orderPackage').value;
+      const note = document.getElementById('orderNote').value.trim() || '-';
+
+      const msg = `Halo tim Beyond Pare! 👋\nSaya ingin mendaftar/memesan layanan:\n• Program: ${title}\n• Paket: ${pkg}\n• Nama: ${name}\n• Catatan: ${note}`;
+
+      document.getElementById('orderPreviewText').textContent = msg;
+      document.getElementById('waDirectLink').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    /**
+     * 9. EVENT LISTENERS & INITIALIZATION
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadScholarships();
+      refreshScholarshipUI();
+      renderBusinessGrid();
+
+      // Mobile menu toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Filter listeners
+      ['searchScholarship', 'filterRegion', 'filterDegree', 'filterStatus'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', refreshScholarshipUI);
+        el.addEventListener('change', refreshScholarshipUI);
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        document.getElementById('searchScholarship').value = '';
+        document.getElementById('filterRegion').value = 'ALL';
+        document.getElementById('filterDegree').value = 'ALL';
+        document.getElementById('filterStatus').value = 'ALL';
+        selectedCalendarDateStr = null;
+        refreshScholarshipUI();
+      });
+
+      // View toggle: Cards vs Monthly Calendar
+      const viewCardsBtn = document.getElementById('viewCardsBtn');
+      const viewCalendarBtn = document.getElementById('viewCalendarBtn');
+      const cardsContainer = document.getElementById('cardsViewContainer');
+      const calendarContainer = document.getElementById('calendarViewContainer');
+
+      viewCardsBtn.addEventListener('click', () => {
+        currentView = 'cards';
+        cardsContainer.classList.remove('hidden');
+        calendarContainer.classList.add('hidden');
+        viewCardsBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-pare-indigo text-white transition-all';
+        viewCalendarBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-pare-indigo transition-all';
+      });
+
+      viewCalendarBtn.addEventListener('click', () => {
+        currentView = 'calendar';
+        calendarContainer.classList.remove('hidden');
+        cardsContainer.classList.add('hidden');
+        viewCalendarBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-pare-indigo text-white transition-all';
+        viewCardsBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-pare-indigo transition-all';
+        renderMonthlyCalendar();
+      });
+
+      // Calendar month navigation
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1);
+        selectedCalendarDateStr = null;
+        renderMonthlyCalendar();
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1);
+        selectedCalendarDateStr = null;
+        renderMonthlyCalendar();
+      });
+
+      // Business filter tabs
+      document.querySelectorAll('.biz-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentBizFilter = btn.getAttribute('data-biz-filter');
+          document.querySelectorAll('.biz-tab-btn').forEach((b) => {
+            b.className = 'biz-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-pare-indigo transition-all';
+          });
+          btn.className = 'biz-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pare-indigo text-white transition-all';
+          renderBusinessGrid();
+        });
+      });
+
+      // Add Scholarship Modal
+      document.getElementById('openAddModalBtn').addEventListener('click', () => {
+        document.getElementById('addModal').classList.remove('hidden');
+      });
+      document.getElementById('closeAddModalBtn').addEventListener('click', () => closeModal('addModal'));
+      document.getElementById('cancelAddBtn').addEventListener('click', () => closeModal('addModal'));
+
+      document.getElementById('addScholarshipForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newItem = {
+          id: 'custom-' + Date.now(),
+          name: document.getElementById('inputName').value.trim(),
+          provider: document.getElementById('inputProvider').value.trim(),
+          region: document.getElementById('inputRegion').value,
+          degree: document.getElementById('inputDegree').value,
+          deadline: document.getElementById('inputDeadline').value,
+          status: document.getElementById('inputStatus').value,
+          englishReq: document.getElementById('inputEnglish').value.trim(),
+          link: document.getElementById('inputLink').value.trim() || '#',
+          coverage: document.getElementById('inputCoverage').value.trim(),
+          pareTip: 'Siapkan target skor bahasa Inggris dan latihan wawancara di komunitas Beyond Pare.'
+        };
+        scholarships.push(newItem);
+        saveScholarships();
+        refreshScholarshipUI();
+        e.target.reset();
+        closeModal('addModal');
+        showToast('Jadwal beasiswa baru berhasil ditambahkan!');
+      });
+
+      // Export JSON Modal
+      document.getElementById('openExportModalBtn').addEventListener('click', () => {
+        document.getElementById('exportJsonTextarea').value = JSON.stringify(scholarships, null, 2);
+        document.getElementById('exportModal').classList.remove('hidden');
+      });
+      document.getElementById('closeExportModalBtn').addEventListener('click', () => closeModal('exportModal'));
+
+      document.getElementById('copyJsonBtn').addEventListener('click', () => {
+        const jsonText = document.getElementById('exportJsonTextarea').value;
+        copyTextToClipboard(jsonText, 'JSON Kalender Beasiswa berhasil disalin!');
+      });
+
+      document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
+        scholarships = [...DEFAULT_SCHOLARSHIPS];
+        saveScholarships();
+        refreshScholarshipUI();
+        document.getElementById('exportJsonTextarea').value = JSON.stringify(scholarships, null, 2);
+        showToast('Data dikembalikan ke daftar bawaan.');
+      });
+
+      // Detail & Order Modals Close
+      document.getElementById('closeDetailModalBtn').addEventListener('click', () => closeModal('detailModal'));
+      document.getElementById('closeOrderModalBtn').addEventListener('click', () => closeModal('orderModal'));
+
+      ['orderName', 'orderPackage', 'orderNote'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateOrderPreview);
+        document.getElementById(id).addEventListener('change', updateOrderPreview);
+      });
+
+      document.getElementById('copyOrderBtn').addEventListener('click', () => {
+        const msg = document.getElementById('orderPreviewText').textContent;
+        copyTextToClipboard(msg, 'Format pendaftaran berhasil disalin!');
+      });
+
+      // Copy GitHub deploy guide button
+      document.getElementById('copyHtmlHintBtn').addEventListener('click', () => {
+        const guide = `Langkah Deploy Beyond Pare x Kalender Beasiswa ke GitHub Pages:\n1. Simpan file ini dengan nama index.html di repositori kalender-beasiswa.\n2. Commit & push ke branch main.\n3. Buka GitHub Repo -> Settings -> Pages -> Source: Deploy from a branch -> main / (root) -> Save.`;
+        copyTextToClipboard(guide, 'Panduan deploy GitHub Pages disalin!');
+      });
+    });
+  </script>
+</body>
+</html>
